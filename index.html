@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocatty — 獨立遊戲與開源工具作品集</title>
+  <meta name="description" content="Vocatty 的個人非商業作品集：收錄獨立網頁遊戲、PC/Android 單機遊戲與開源瀏覽器小工具。" />
+  <meta property="og:title" content="Vocatty — 獨立遊戲與開源工具作品集" />
+  <meta property="og:description" content="收錄獨立網頁遊戲、PC/Android 單機作品與開源小工具。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vocatty.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2313161f'/><text x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%2360a5fa'>V</text></svg>" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #13161f;
+      --surface-hover: #181c27;
+      --border: #232836;
+      --border-hover: #3b82f6;
+      --text: #e6e9ef;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 20px 40px;
+    }
+
+    /* Header / Developer Bio */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 32px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .brand h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .bio {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .count-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #090b10;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img,
+    .thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .thumb-wrap img,
+    .card:hover .thumb-wrap svg {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+    }
+
+    .badge-play {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .badge-download {
+      color: var(--warning);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .badge-repo {
+      color: #cbd5e1;
+    }
+
+    .version-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .card-actions {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-outline {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-title {
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-link {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      border-color: var(--border-hover);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 32px 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="avatar" aria-hidden="true">V</div>
+          <div>
+            <h1>Vocatty</h1>
+            <p class="subtitle">Indie Games &amp; Open-Source Tools</p>
+          </div>
+        </div>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          非商業個人作品集
+        </span>
+      </div>
+      <p class="bio">
+        獨立遊戲與開源小工具開發者。這裡收錄我製作的網頁互動遊戲、PC / Android 單機作品，以及日常開發的瀏覽器擴充與實用小工具。所有專案皆為個人興趣創作與非商業開源發布。
+      </p>
+    </header>
+
+    <main>
+      <div class="toolbar">
+        <div id="filter-tabs" class="tabs" role="tablist" aria-label="作品分類篩選"></div>
+        <span id="count-label" class="count-label"></span>
+      </div>
+
+      <section id="projects-grid" class="grid" aria-label="作品列表"></section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <p class="footer-title">聯絡與開源主頁</p>
+        <p>歡迎透過 GitHub Issues 回報問題、建議或交流開發心得。</p>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/vocatty" target="_blank" rel="noopener noreferrer">GitHub (@vocatty)</a>
+        <a class="footer-link" href="https://ko-fi.com/Z1J32BHRUX" target="_blank" rel="noopener noreferrer">Ko-fi 贊助</a>
+        <a class="footer-link" href="https://p.ecpay.com.tw/DAD8CD5" target="_blank" rel="noopener noreferrer">綠界 ECPay（台灣）</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 日後新增或更新作品，只需編輯下方 PROJECTS 陣列即可
+    const PROJECTS = [
+      {
+        title: "THE TRUTH",
+        category: "game",
+        platform: "PC / Android",
+        version: "v1.0.0",
+        thumbnail: "https://raw.githubusercontent.com/vocatty/the-truth-game/main/assets/cover.jpg",
+        fallbackKey: "truth",
+        description: "選前倒數十日．政治諷刺媒體模擬遊戲。決定每日頭版報導策略，在民調、公信力與政客密函之間周旋，收錄 9 大結局與 5 國語言。",
+        actionLabel: "下載最新版",
+        actionType: "download",
+        url: "https://github.com/vocatty/the-truth-game/releases/latest",
+        repoUrl: "https://github.com/vocatty/the-truth-game",
+        tags: ["模擬經營", "多結局", "Godot"]
+      },
+      {
+        title: "末班車",
+        category: "game",
+        platform: "Web",
+        version: "網頁版",
+        thumbnail: "https://vocatty.github.io/last-bus-play/og.jpg",
+        fallbackKey: "lastbus",
+        description: "身為深夜末班車司機，唯一的任務就是安全把車開回總站下班。支援一般模式與 SCP 模式，打開瀏覽器即可直接體驗。",
+        actionLabel: "立即遊玩",
+        actionType: "play",
+        url: "https://vocatty.github.io/last-bus-play/",
+        repoUrl: "https://github.com/vocatty/last-bus-play",
+        tags: ["網頁遊戲", "微恐怖", "互動敘事"]
+      },
+      {
+        title: "今日特餐 Today's Special",
+        category: "game",
+        platform: "Web",
+        version: "網頁版",
+        thumbnail: "./assets/todays-special-cover.webp",
+        fallbackKey: "special",
+        description: "免費網頁心理恐怖文字遊戲，支援繁體中文、日本語、한국어與 English。在看似尋常的日常選項中逐步揭開異常。",
+        actionLabel: "立即遊玩",
+        actionType: "play",
+        url: "https://vocatty.github.io/todays-special-play/",
+        repoUrl: "https://github.com/vocatty/todays-special-play",
+        tags: ["心理恐怖", "文字冒險", "多語言"]
+      },
+      {
+        title: "Firefox Stream Speed Control",
+        category: "tool",
+        platform: "Firefox 擴充功能",
+        version: "開源專案",
+        thumbnail: "",
+        fallbackKey: "speed",
+        description: "專為 Disney+ 與 Prime Video 打造的 Firefox 串流影片倍速控制擴充功能，支援中 / 英 / 日 / 韓四語介面。",
+        actionLabel: "查看專案",
+        actionType: "repo",
+        url: "https://github.com/vocatty/firefox-stream-speed-control",
+        repoUrl: "https://github.com/vocatty/firefox-stream-speed-control",
+        tags: ["Firefox", "Extension", "JavaScript"]
+      },
+      {
+        title: "Live Multilingual Subtitles",
+        category: "tool",
+        platform: "開源工具",
+        version: "開源專案",
+        thumbnail: "",
+        fallbackKey: "subtitles",
+        description: "即時多語雙語字幕輔助工具，協助跨語言影音觀看與即時字幕翻譯顯示。",
+        actionLabel: "查看專案",
+        actionType: "repo",
+        url: "https://github.com/vocatty/live-multilingual-subtitles",
+        repoUrl: "https://github.com/vocatty/live-multilingual-subtitles",
+        tags: ["字幕工具", "多語系", "Open Source"]
+      }
+    ];
+
+    const FALLBACK_SVGS = {
+      truth: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1215"/><stop offset="100%" stop-color="#141418"/></linearGradient></defs><rect width="320" height="180" fill="url(#g1)"/><rect x="28" y="24" width="264" height="132" rx="4" fill="none" stroke="#b71c1c" stroke-opacity="0.45" stroke-width="1.5"/><text x="160" y="96" text-anchor="middle" fill="#f3f4f6" font-size="22" font-weight="700" letter-spacing="3">THE TRUTH</text><text x="160" y="122" text-anchor="middle" fill="#ef4444" font-size="12" letter-spacing="2">TEN DAYS TO ELECTION</text></svg>`,
+      lastbus: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="320" height="180" fill="url(#g2)"/><text x="160" y="98" text-anchor="middle" fill="#cbd5e1" font-size="18" font-weight="700" letter-spacing="2">LAST BUS · 末班車</text></svg>`,
+      special: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18121e"/><stop offset="100%" stop-color="#0d0d12"/></linearGradient></defs><rect width="320" height="180" fill="url(#g3)"/><text x="160" y="96" text-anchor="middle" fill="#f3e8ff" font-size="18" font-weight="700" letter-spacing="2">今日特餐</text></svg>`,
+      speed: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c192c"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs><rect width="320" height="180" fill="url(#g4)"/><polygon points="135,58 135,118 188,88" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.5"/><text x="215" y="94" fill="#e0f2fe" font-size="18" font-weight="700" font-family="monospace">2.0x</text><text x="160" y="152" text-anchor="middle" fill="#94a3b8" font-size="12">STREAM SPEED CONTROL</text></svg>`,
+      subtitles: `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f2027"/><stop offset="100%" stop-color="#161b22"/></linearGradient></defs><rect width="320" height="180" fill="url(#g5)"/><rect x="64" y="48" width="192" height="30" rx="6" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45"/><rect x="84" y="90" width="152" height="26" rx="6" fill="#34d399" fill-opacity="0.1" stroke="#34d399" stroke-opacity="0.3"/><text x="160" y="67" text-anchor="middle" fill="#d1fae5" font-size="12">Live Bilingual Subtitles</text><text x="160" y="107" text-anchor="middle" fill="#a7f3d0" font-size="12">即時多語雙語字幕</text><text x="160" y="152" text-anchor="middle" fill="#94a3b8" font-size="12">MULTILINGUAL SUBTITLES</text></svg>`
+    };
+
+    const CATEGORIES = [
+      { id: "all", label: "全部作品" },
+      { id: "game", label: "獨立遊戲" },
+      { id: "tool", label: "開源工具" }
+    ];
+
+    let activeCategory = "all";
+
+    function renderTabs() {
+      const container = document.getElementById("filter-tabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "all" ? PROJECTS.length : PROJECTS.filter(p => p.category === cat.id).length;
+        const isActive = activeCategory === cat.id;
+        return `<button type="button" class="tab-btn ${isActive ? "active" : ""}" data-cat="${cat.id}">${cat.label} (${count})</button>`;
+      }).join("");
+
+      container.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const filtered = activeCategory === "all"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === activeCategory);
+
+      document.getElementById("count-label").textContent = `顯示 ${filtered.length} 項作品`;
+
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = filtered.map(item => {
+        const badgeClass = item.actionType === "play"
+          ? "badge-play"
+          : item.actionType === "download"
+          ? "badge-download"
+          : "badge-repo";
+
+        const btnClass = item.actionType === "repo" ? "btn-secondary" : "btn-primary";
+        const fallbackSvg = FALLBACK_SVGS[item.fallbackKey] || "";
+        const mediaHtml = item.thumbnail
+          ? `<img src="${item.thumbnail}" alt="${item.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${fallbackSvg}</div>`
+          : fallbackSvg;
+
+        return `
+          <article class="card">
+            <div>
+              <div class="thumb-wrap">
+                ${mediaHtml}
+                <span class="badge ${badgeClass}">${item.platform}</span>
+                <span class="version-badge">${item.version}</span>
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">${item.title}</h2>
+                <p class="card-desc">${item.description}</p>
+                <div class="tags">
+                  ${item.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="${btnClass}" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.actionLabel}</a>
+              <a class="btn-outline" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" title="查看 GitHub 原始碼">Repo</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderTabs();
+    renderProjects();
+  </script>
+</body>
+</html>
