@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vocatty — 獨立遊戲與開源工具作品集</title>
-  <meta name="description" content="Vocatty 的個人非商業作品集：收錄獨立網頁遊戲、PC/Android 單機遊戲與開源瀏覽器小工具。" />
-  <meta property="og:title" content="Vocatty — 獨立遊戲與開源工具作品集" />
-  <meta property="og:description" content="收錄獨立網頁遊戲、PC/Android 單機作品與開源小工具。" />
+  <title>Vocatty — 個人軟體開發與開源專案作品集</title>
+  <meta name="description" content="Vocatty 的個人非商業軟體開發作品集：收錄瀏覽器擴充功能、多語字幕工具與獨立互動程式專案。" />
+  <meta property="og:title" content="Vocatty — 個人軟體開發與開源專案作品集" />
+  <meta property="og:description" content="收錄開源瀏覽器擴充、字幕輔助工具與獨立互動軟體專案。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vocatty.github.io/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2313161f'/><text x='32' y='44' text-anchor='middle' font-family='system-ui,sans-serif' font-size='34' font-weight='700' fill='%2360a5fa'>V</text></svg>" />
@@ -406,16 +406,16 @@
           <div class="avatar" aria-hidden="true">V</div>
           <div>
             <h1>Vocatty</h1>
-            <p class="subtitle">Indie Games &amp; Open-Source Tools</p>
+            <p class="subtitle">Software Developer &amp; Open-Source Projects</p>
           </div>
         </div>
         <span class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          非商業個人作品集
+          非商業開源作品集
         </span>
       </div>
       <p class="bio">
-        獨立遊戲與開源小工具開發者。這裡收錄我製作的網頁互動遊戲、PC / Android 單機作品，以及日常開發的瀏覽器擴充與實用小工具。所有專案皆為個人興趣創作與非商業開源發布。
+        軟體與獨立開發者。這裡收錄我開發的瀏覽器擴充功能、即時多語字幕工具，以及使用 Godot 與 Web 技術製作的互動程式專案。所有作品皆為個人興趣創作與非商業開源發布。
       </p>
     </header>
 
@@ -431,12 +431,11 @@
     <footer class="footer">
       <div>
         <p class="footer-title">聯絡與開源主頁</p>
-        <p>歡迎透過 GitHub Issues 回報問題、建議或交流開發心得。</p>
+        <p>歡迎透過 GitHub Issues 或電子郵件交流開發心得與回報問題。</p>
       </div>
       <div class="footer-links">
         <a class="footer-link" href="https://github.com/vocatty" target="_blank" rel="noopener noreferrer">GitHub (@vocatty)</a>
-        <a class="footer-link" href="https://ko-fi.com/Z1J32BHRUX" target="_blank" rel="noopener noreferrer">Ko-fi 贊助</a>
-        <a class="footer-link" href="https://p.ecpay.com.tw/DAD8CD5" target="_blank" rel="noopener noreferrer">綠界 ECPay（台灣）</a>
+        <a class="footer-link" href="mailto:x98711@gmail.com">x98711@gmail.com</a>
       </div>
     </footer>
   </div>
@@ -444,48 +443,6 @@
   <script>
     // 日後新增或更新作品，只需編輯下方 PROJECTS 陣列即可
     const PROJECTS = [
-      {
-        title: "THE TRUTH",
-        category: "game",
-        platform: "PC / Android",
-        version: "v1.0.0",
-        thumbnail: "https://raw.githubusercontent.com/vocatty/the-truth-game/main/assets/cover.jpg",
-        fallbackKey: "truth",
-        description: "選前倒數十日．政治諷刺媒體模擬遊戲。決定每日頭版報導策略，在民調、公信力與政客密函之間周旋，收錄 9 大結局與 5 國語言。",
-        actionLabel: "下載最新版",
-        actionType: "download",
-        url: "https://github.com/vocatty/the-truth-game/releases/latest",
-        repoUrl: "https://github.com/vocatty/the-truth-game",
-        tags: ["模擬經營", "多結局", "Godot"]
-      },
-      {
-        title: "末班車",
-        category: "game",
-        platform: "Web",
-        version: "網頁版",
-        thumbnail: "https://vocatty.github.io/last-bus-play/og.jpg",
-        fallbackKey: "lastbus",
-        description: "身為深夜末班車司機，唯一的任務就是安全把車開回總站下班。支援一般模式與 SCP 模式，打開瀏覽器即可直接體驗。",
-        actionLabel: "立即遊玩",
-        actionType: "play",
-        url: "https://vocatty.github.io/last-bus-play/",
-        repoUrl: "https://github.com/vocatty/last-bus-play",
-        tags: ["網頁遊戲", "微恐怖", "互動敘事"]
-      },
-      {
-        title: "今日特餐 Today's Special",
-        category: "game",
-        platform: "Web",
-        version: "網頁版",
-        thumbnail: "./assets/todays-special-cover.webp",
-        fallbackKey: "special",
-        description: "免費網頁心理恐怖文字遊戲，支援繁體中文、日本語、한국어與 English。在看似尋常的日常選項中逐步揭開異常。",
-        actionLabel: "立即遊玩",
-        actionType: "play",
-        url: "https://vocatty.github.io/todays-special-play/",
-        repoUrl: "https://github.com/vocatty/todays-special-play",
-        tags: ["心理恐怖", "文字冒險", "多語言"]
-      },
       {
         title: "Firefox Stream Speed Control",
         category: "tool",
@@ -513,6 +470,48 @@
         url: "https://github.com/vocatty/live-multilingual-subtitles",
         repoUrl: "https://github.com/vocatty/live-multilingual-subtitles",
         tags: ["字幕工具", "多語系", "Open Source"]
+      },
+      {
+        title: "THE TRUTH",
+        category: "game",
+        platform: "PC / Android",
+        version: "v1.0.0",
+        thumbnail: "https://raw.githubusercontent.com/vocatty/the-truth-game/main/assets/cover.jpg",
+        fallbackKey: "truth",
+        description: "使用 Godot 開發的政治諷刺媒體模擬專案。決定每日頭版報導策略，在民調與公信力之間取得平衡，支援 5 國語言。",
+        actionLabel: "下載最新版",
+        actionType: "download",
+        url: "https://github.com/vocatty/the-truth-game/releases/latest",
+        repoUrl: "https://github.com/vocatty/the-truth-game",
+        tags: ["Godot", "模擬互動", "跨平台"]
+      },
+      {
+        title: "末班車",
+        category: "game",
+        platform: "Web",
+        version: "網頁版",
+        thumbnail: "https://vocatty.github.io/last-bus-play/og.jpg",
+        fallbackKey: "lastbus",
+        description: "基於網頁前端技術打造的深夜末班車互動敘事作品，打開瀏覽器即可直接體驗。",
+        actionLabel: "立即遊玩",
+        actionType: "play",
+        url: "https://vocatty.github.io/last-bus-play/",
+        repoUrl: "https://github.com/vocatty/last-bus-play",
+        tags: ["Web App", "互動敘事", "HTML5"]
+      },
+      {
+        title: "今日特餐 Today's Special",
+        category: "game",
+        platform: "Web",
+        version: "網頁版",
+        thumbnail: "./assets/todays-special-cover.webp",
+        fallbackKey: "special",
+        description: "支援繁體中文、日本語、한국어與 English 的多語系網頁互動文字作品。",
+        actionLabel: "立即遊玩",
+        actionType: "play",
+        url: "https://vocatty.github.io/todays-special-play/",
+        repoUrl: "https://github.com/vocatty/todays-special-play",
+        tags: ["Web App", "文字互動", "多語言"]
       }
     ];
 
@@ -525,9 +524,9 @@
     };
 
     const CATEGORIES = [
-      { id: "all", label: "全部作品" },
-      { id: "game", label: "獨立遊戲" },
-      { id: "tool", label: "開源工具" }
+      { id: "all", label: "全部專案" },
+      { id: "tool", label: "開源工具" },
+      { id: "game", label: "互動與遊戲專案" }
     ];
 
     let activeCategory = "all";
